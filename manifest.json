@@ -13,7 +13,19 @@
     "flywheel": {
       "classification": {
         "function": [
-          "Other"
+          "Image Processing - Structural"
+        ],
+        "modality": [
+          "MR"
+        ],
+        "organ": [
+          "Brain"
+        ],
+        "species": [
+          "Human"
+        ],
+        "therapeutic_area": [
+          "Neurology"
         ]
       },
       "suite": "Other",
@@ -27,19 +39,40 @@
   "description": "{{ }}",
   "environment": {},
   "inputs": {
-    "{{text-input}}": {
+    "FreeSurfer license": {
       "base": "file",
-      "description": "{{A text file.}}"
+      "description": "An optional way to pass in a FreeSurfer License",
+      "required": false
+    },
+    "Transformation matrix file": {
+      "base": "file",
+      "type": {
+        "enum": [
+          "text"
+        ]
+      },
+      "description": "If rerunning the gear, on previous results, use this transformation matrix.",
+      "required": false
+    },
+    "Previous output for rerun": {
+      "base": "file",
+      "type": {
+        "enum": [
+          "zip"
+        ]
+      },
+      "description": "The output zip file from a previous run of this gear",
+      "required": false
     }
   },
-  "label": "FW skeleton gear",
+  "label": "Simulation of Non-invasive Brain Stimulation",
   "license": "Other",
   "maintainer": "Flywheel <support@flywheel.io>",
-  "name": "skeleton",
+  "name": "simnibs",
   "output_configuration": {
     "enforce_file_version_match": true
   },
-  "source": "https://gitlab.com/flywheel-io/scientific-solutions/etc/utlis/skeleton",
-  "url": "https://gitlab.com/flywheel-io/scientific-solutions/etc/utlis/skeleton",
-  "version": "0.3.0"
+  "source": "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs",
+  "url": "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs",
+  "version": "0.1.0"
 }

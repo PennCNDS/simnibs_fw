@@ -1,6 +1,6 @@
 [tool.poetry]
-name = "fw-gear-skeleton"
-version = "0.3.0"
+name = "fw-gear-simnibs"
+version = "0.1.0"
 description = "{{description}}"
 authors = ["Flywheel <support@flywheel.io>"]
 readme = "README.md"
@@ -9,13 +9,13 @@ keywords = [
     "Flywheel",
     "Gears"
 ]
-repository = "https://gitlab.com/flywheel-io/flywheel-apps/templates/skeleton"
+repository = "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs"
 classifiers = [
     "Topic :: Scientific/Engineering"
 ]
 
 [tool.poetry.dependencies]
-python = "^3.8"
+python = "^3.12"
 flywheel-gear-toolkit = "^0.6"
 flywheel-sdk = "^18"
 
