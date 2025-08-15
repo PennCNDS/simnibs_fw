@@ -51,8 +51,7 @@ Python version as the one specified in your Poetry environment.
 
 #### Helpful poetry config options
 
-See full
-options [Here](https://python-poetry.org/docs/configuration/#available-settings).
+[See full options Here](https://python-poetry.org/docs/configuration/#available-settings).
 
 List current config: `poetry config --list`
 

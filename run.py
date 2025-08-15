@@ -10,8 +10,8 @@ from flywheel_gear_toolkit import GearToolkitContext
 # allows the gear to be publishable and the main interfaces
 # to it can then be imported in another project which enables
 # chaining multiple gears together.
-from fw_gear_fw_skeleton.main import run
-from fw_gear_fw_skeleton.parser import parse_config
+from fw_gear_simnibs.main import run
+from fw_gear_simnibs.parser import parse_config
 
 # The run.py should be as minimal as possible.
 # The gear is split up into 2 main components. The run.py file which is executed
@@ -26,14 +26,22 @@ def main(context: GearToolkitContext) -> None:  # pragma: no cover
     """Parses gear config and run."""
     # Call parse_config to extract the args, kwargs from the context
     # (e.g. config.json).
-    debug, text = parse_config(context)
+    debug, input_files, parent_session_id, client = parse_config(context)
 
-    # Pass the args, kwargs to fw_gear_skeleton.main.run function to execute
-    # the main functionality of the gear.
-    e_code = run(text)
+    # Extract specific input files if they exist
+    previous_output_zip = input_files.get("Previous output for rerun")
+    transformation_matrix_file = input_files.get("Transformation matrix file")
+
+    # Pass the specific inputs by name to fw_gear_simnibs.main.run function
+    e_code = run(
+        context=context,
+        session_id=parent_session_id,
+        previous_output_zip=previous_output_zip,
+        transformation_matrix_file=transformation_matrix_file,
+    )
 
     # Exit the python script (and thus the container) with the exit
-    # code returned by example_gear.main.run function.
+    # code returned by fw_gear_simnibs.main.run function.
     sys.exit(e_code)
 
 
