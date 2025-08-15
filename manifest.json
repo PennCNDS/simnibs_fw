@@ -40,7 +40,7 @@
     },
     "gear-builder": {
       "category": "analysis",
-      "image": "flywheel/simnibs:0.2.0-rc1"
+      "image": "flywheel/simnibs:0.2.0"
     }
   },
   "description": "Simulation of Non-invasive Brain Stimulation",
@@ -115,5 +115,5 @@
   },
   "source": "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs",
   "url": "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs",
-  "version": "0.2.0-rc1"
+  "version": "0.2.0"
 }
