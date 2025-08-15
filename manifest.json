@@ -1,12 +1,17 @@
 {
   "author": "Flywheel",
   "cite": "",
-  "command": "python run.py",
+  "command": "/opt/conda/envs/simnibs_env/bin/python run.py",
   "config": {
     "debug": {
       "default": false,
       "description": "Log debug messages",
       "type": "boolean"
+    },
+    "freesurfer_license_key": {
+      "optional": true,
+      "description": "A freesurfer license key, if not provided anywhere else.",
+      "type": "string"
     }
   },
   "custom": {
@@ -29,20 +34,56 @@
         ]
       },
       "suite": "Other",
-      "show-job": true
+      "show-job": true,
+      "uid": 31337,
+      "gid": 31337
     },
     "gear-builder": {
-      "category": "converter",
-      "image": "flywheel/skeleton:0.3.0"
+      "category": "analysis",
+      "image": "flywheel/simnibs:0.2.0-rc1"
     }
   },
-  "description": "{{ }}",
-  "environment": {},
+  "description": "Simulation of Non-invasive Brain Stimulation",
+  "environment": {
+    "PATH": "/home/simnibs/.local/bin:/opt/conda/envs/simnibs_env/bin:/opt/conda/condabin:/root/.local/bin/:/opt/ef_code/bin:/opt/conda/envs/simnibs_env/bin:/opt/afni-latest:/opt/freesurfer/bin:/opt/freesurfer/tktools:/opt/freesurfer/mni/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "CONDA_DEFAULT_ENV": "simnibs_env",
+    "LD_LIBRARY_PATH": "/opt/conda/envs/simnibs_env/lib:/usr/lib/x86_64-linux-gnu:",
+    "FLYWHEEL": "/flywheel/v0",
+    "PYTHONNOUSERSITE": "1",
+    "AFNI_IMSAVE_WARNINGS": "NO",
+    "OS": "Linux",
+    "MINC_BIN_DIR": "/opt/freesurfer/mni/bin",
+    "FREESURFER": "/opt/freesurfer",
+    "FS_OVERRIDE": "0",
+    "GSETTINGS_SCHEMA_DIR": "/opt/conda/envs/simnibs_env/share/glib-2.0/schemas",
+    "CONDA_PREFIX": "/opt/conda/envs/simnibs_env",
+    "MAMBA_ROOT_PREFIX": "/opt/conda",
+    "FUNCTIONALS_DIR": "/opt/freesurfer/sessions",
+    "MINC_LIB_DIR": "/opt/freesurfer/mni/lib",
+    "VIRTUAL_ENV": "/opt/conda/envs/simnibs_env",
+    "FREESURFER_HOME_FSPYTHON": "/opt/freesurfer",
+    "MNI_DIR": "/opt/freesurfer/mni",
+    "PERL5LIB": "/opt/freesurfer/mni/lib/perl5/5.8.5",
+    "FSLDIR": "/opt/conda/envs/simnibs",
+    "MNI_PERL5LIB": "/opt/freesurfer/mni/lib/perl5/5.8.5",
+    "FREESURFER_HOME": "/opt/freesurfer",
+    "MAMBA_EXE": "/usr/bin/micromamba",
+    "LOCAL_DIR": "/opt/freesurfer/local",
+    "AFNI_PLUGINPATH": "/opt/afni-latest",
+    "SUBJECTS_DIR": "/opt/freesurfer/subjects",
+    "FSLMULTIFILEQUIT": "TRUE",
+    "FSF_OUTPUT_FORMAT": "nii.gz",
+    "CPATH": "/opt/conda/envs/simnibs_env/include:"
+  },
   "inputs": {
-    "FreeSurfer license": {
+    "api-key": {
+      "base": "api-key",
+      "read-only": false
+    },
+    "freesurfer_license_file": {
       "base": "file",
       "description": "An optional way to pass in a FreeSurfer License",
-      "required": false
+      "optional": true
     },
     "Transformation matrix file": {
       "base": "file",
@@ -52,7 +93,7 @@
         ]
       },
       "description": "If rerunning the gear, on previous results, use this transformation matrix.",
-      "required": false
+      "optional": true
     },
     "Previous output for rerun": {
       "base": "file",
@@ -62,7 +103,7 @@
         ]
       },
       "description": "The output zip file from a previous run of this gear",
-      "required": false
+      "optional": true
     }
   },
   "label": "Simulation of Non-invasive Brain Stimulation",
@@ -74,5 +115,5 @@
   },
   "source": "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs",
   "url": "https://gitlab.com/flywheel-io/scientific-solutions/gears/upenn-simnibs",
-  "version": "0.1.0"
+  "version": "0.2.0-rc1"
 }

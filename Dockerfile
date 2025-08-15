@@ -2,16 +2,20 @@
 # Base stage: set up environment and install system dependencies
 # -----------------------------------------------------------------------------
 
-FROM flywheel/python:3.12-main as base
+FROM cookpa/cnds-efield:fs8-latest as base
 
 # Set environment variable for the application directory
 ENV FLYWHEEL="/flywheel/v0"
 # Set the working directory
 WORKDIR ${FLYWHEEL}
 
-# Set the default entrypoint
-ENTRYPOINT ["python", "/flywheel/v0/run.py"]
+RUN apt-get update && apt-get install -y --no-install-recommends curl=7.81.0-1ubuntu1.20 ca-certificates=20240203~22.04.1 \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
+COPY --from=ghcr.io/astral-sh/uv:0.7.6 /uv /uvx /bin/
 
+# Set the default entrypoint
+ENTRYPOINT ["/opt/conda/envs/simnibs_env/bin/python", "/flywheel/v0/run.py"]
 
 
 # -----------------------------------------------------------------------------
@@ -21,9 +25,7 @@ FROM base as build
 
 # Copy production requirements and install them globally
 COPY requirements.txt ${FLYWHEEL}/
-RUN uv pip install -r requirements.txt --no-cache-dir
-
-
+RUN uv pip install --python /opt/conda/envs/simnibs_env/bin/python -r requirements.txt --no-cache-dir
 
 # -----------------------------------------------------------------------------
 # Dev stage: install development dependencies and set up app in editable mode
@@ -31,11 +33,11 @@ RUN uv pip install -r requirements.txt --no-cache-dir
 FROM build AS dev
 # Copy and install development-specific requirements
 COPY requirements-dev.txt ${FLYWHEEL}/
-RUN uv pip install -r requirements-dev.txt --no-cache-dir
+RUN uv pip install --python /opt/conda/envs/simnibs_env/bin/python -r requirements-dev.txt --no-cache-dir
 
 # Copy the full application code and install the package without additional dependency resolution
 COPY . .
-RUN uv pip install --no-deps -e. --no-cache-dir
+RUN uv pip install --python /opt/conda/envs/simnibs_env/bin/python --no-deps -e. --no-cache-dir
 
 
 
@@ -45,13 +47,17 @@ RUN uv pip install --no-deps -e. --no-cache-dir
 FROM base
 
 # Copy the virtual environment built in the 'build' stage
-COPY --from=build /venv /venv
+COPY --from=build /opt/conda/envs/simnibs_env /opt/conda/envs/simnibs_env
 
 # Copy the complete application code
 COPY . .
 
 # Install the package in editable mode (without additional dependency resolution)
-RUN uv pip install --no-deps -e. --no-cache-dir
+RUN uv pip install --python /opt/conda/envs/simnibs_env/bin/python --no-deps -e. --no-cache-dir
 
 # Ensure the entrypoint script is executable
 RUN chmod a+x "${FLYWHEEL}/run.py"
+
+RUN useradd -lmUu31337 flywheel;
+USER flywheel
+
