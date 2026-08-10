@@ -2,14 +2,15 @@
 # Base stage: set up environment and install system dependencies
 # -----------------------------------------------------------------------------
 
-FROM cookpa/cnds-efield:fs8-latest as base
+FROM cookpa/cnds-efield:gear-20260706 AS base
 
 # Set environment variable for the application directory
 ENV FLYWHEEL="/flywheel/v0"
 # Set the working directory
 WORKDIR ${FLYWHEEL}
 
-RUN apt-get update && apt-get install -y --no-install-recommends curl=7.81.0-1ubuntu1.20 ca-certificates=20240203~22.04.1 \
+RUN LD_LIBRARY_PATH='' apt-get update \
+    && LD_LIBRARY_PATH='' apt-get install -y --no-install-recommends curl ca-certificates \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 COPY --from=ghcr.io/astral-sh/uv:0.7.6 /uv /uvx /bin/
@@ -21,7 +22,7 @@ ENTRYPOINT ["/opt/conda/envs/simnibs_env/bin/python", "/flywheel/v0/run.py"]
 # -----------------------------------------------------------------------------
 # Build stage: install production Python dependencies
 # -----------------------------------------------------------------------------
-FROM base as build
+FROM base AS build
 
 # Copy production requirements and install them globally
 COPY requirements.txt ${FLYWHEEL}/
