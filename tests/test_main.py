@@ -191,7 +191,9 @@ def test_run_with_invalid_validation_returns_error(
 @mock.patch("fw_gear_simnibs.main.setup_workdir")
 @mock.patch("fw_gear_simnibs.main.run_simnibs")
 @mock.patch("fw_gear_simnibs.main.process_output")
+@mock.patch("fw_gear_simnibs.main.add_csv_metadata")
 def test_run_with_valid_inputs_executes_complete_workflow_returns_success(
+    mock_add_csv_metadata,
     mock_process_output,
     mock_run_simnibs,
     mock_setup_workdir,
@@ -267,5 +269,6 @@ def test_run_with_valid_inputs_executes_complete_workflow_returns_success(
         mock_process_output.assert_called_once_with(
             mock_results_dir, mock_context.output_dir
         )
+        mock_add_csv_metadata.assert_called_once_with(mock_context)
 
         assert result == 0

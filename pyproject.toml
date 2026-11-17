@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "fw-gear-simnibs"
-version = "0.1.0"
+version = "0.4.0"
 description = "description"
 authors = ["Flywheel <support@flywheel.io>"]
 readme = "README.md"
