@@ -7,6 +7,7 @@ from pathlib import Path
 
 from flywheel_gear_toolkit import GearToolkitContext
 
+from fw_gear_simnibs.csv_metadata import add_csv_metadata
 from fw_gear_simnibs.download_bids import download_bids
 from fw_gear_simnibs.freesurfer_license import setup_freesurfer_license
 from fw_gear_simnibs.process_output import process_output
@@ -225,6 +226,7 @@ def run(
 
     # Process and organize the output files
     result += process_output(results_dir, context.output_dir)
+    add_csv_metadata(context)
 
     if result > 0:
         log.error(

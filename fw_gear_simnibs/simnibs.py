@@ -7,12 +7,17 @@ from typing import List, Optional
 log = logging.getLogger()
 
 
-def run_command_with_streaming(cmd_args: List[str], env: Optional[dict] = None) -> int:
+def run_command_with_streaming(
+    cmd_args: List[str],
+    env: Optional[dict] = None,
+    cwd: Optional[os.PathLike] = None,
+) -> int:
     """Run a system command and stream output in real-time.
 
     Args:
         cmd_args: List of command arguments
         env: Optional environment variables dictionary
+        cwd: Optional working directory for the command
 
     Returns:
         Return code from the process
@@ -27,6 +32,7 @@ def run_command_with_streaming(cmd_args: List[str], env: Optional[dict] = None) 
         text=True,
         bufsize=1,  # Line buffered
         env=env,
+        cwd=cwd,
     )
 
     # Stream output in real-time
@@ -83,7 +89,11 @@ def run_simnibs(  # noqa: PLR0913
 
     cmd_args = [str(arg) for arg in cmd_args]
     env = os.environ
-    result = run_command_with_streaming(cmd_args, env)
+    # ef_pipeline's run_simulations and gather_ef_over_simulation write temp files
+    # to the current directory. The gear's default cwd, /flywheel/v0, is not
+    # writable by the gear user, so without this the simulations silently fail
+    # and the result CSVs come out header-only.
+    result = run_command_with_streaming(cmd_args, env, cwd=bids_dir)
 
     if result != 0:
         log.error("Error encountered while running simnibs")

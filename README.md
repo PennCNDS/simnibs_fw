@@ -122,7 +122,42 @@ Simulation of Non-invasive Brain Stimulation
 
 #### Metadata
 
-No specific metadata is saved by this gear.
+The gear writes the contents of `ef_summary.csv` and `fs_ef.csv` to the
+analysis container at `analysis.info.simnibs`:
+
+```text
+simnibs:
+  ef_summary: { "<Simulation>": { "current_a": float, "ebrain_per_i": float } }
+  fs_ef:      { "<Simulation>": { "<FS_Key>": float, ... } }
+```
+
+Example:
+
+```json
+{
+  "simnibs": {
+    "ef_summary": {
+      "montage1": { "current_a": 0.002, "ebrain_per_i": 0.11 }
+    },
+    "fs_ef": {
+      "montage1": { "11101": 0.08, "11102": 0.12 }
+    }
+  }
+}
+```
+
+- `current_a` is the `Current(A)` column and `ebrain_per_i` is the
+  `Ebrain/I(V/(m*mA))` column of `ef_summary.csv`.
+- The `fs_ef` values are the `FS_Value(V/m)` column of `fs_ef.csv`.
+- The `Subject` and `Session` columns are not stored. The analysis is already
+  attached to that session.
+- `FS_Key` values are the numeric FreeSurfer `aparc.a2009s+aseg` label IDs,
+  as they appear in `fs_ef.csv`.
+- Flywheel does not allow `.` in metadata keys. A `.` in a simulation name
+  becomes `_`.
+- If a CSV is missing, malformed or has no data rows, the gear logs a warning
+  and its key is left out (for example, there is no `fs_ef` key). If neither
+  CSV has data, `analysis.info` has no `simnibs` key. The job does not fail.
 
 ### Pre-requisites
 
