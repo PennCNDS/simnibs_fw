@@ -155,9 +155,9 @@ Example:
   as they appear in `fs_ef.csv`.
 - Flywheel does not allow `.` in metadata keys. A `.` in a simulation name
   becomes `_`.
-- Both `ef_summary` and `fs_ef` are always written. If a CSV is missing or
-  malformed, its section is an empty `{}` (for example `"fs_ef": {}`) and the
-  gear logs a warning. The job does not fail.
+- If a CSV is missing, malformed or has no data rows, the gear logs a warning
+  and its key is left out (for example, there is no `fs_ef` key). If neither
+  CSV has data, `analysis.info` has no `simnibs` key. The job does not fail.
 
 ### Pre-requisites
 

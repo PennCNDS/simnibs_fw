@@ -1,12 +1,12 @@
 """Parse the SimNIBS result CSVs and stage them as analysis metadata.
 
-Example of what lands on ``analysis.info``. Both keys are always present; a CSV
-that was missing or malformed shows up as an empty ``{}``::
+Example of what lands on ``analysis.info`` when fs_ef.csv was missing or
+malformed. Its section is staged as ``{}``, and Flywheel drops empty dicts when
+it applies the metadata, so the ``fs_ef`` key is absent::
 
     simnibs:
       ef_summary:
         montage1: {current_a: 0.002, ebrain_per_i: 0.11}
-      fs_ef: {}
 """
 
 from __future__ import annotations
@@ -122,9 +122,10 @@ def parse_fs_ef(csv_path: Path) -> dict[str, dict[str, float]]:
 def add_csv_metadata(context: GearToolkitContext) -> None:
     """Stage the result CSVs in ``context.output_dir`` as ``analysis.info.simnibs``.
 
-    Both ``ef_summary`` and ``fs_ef`` are always written; a CSV that is missing
-    or malformed is written as ``{}``. CSV problems are logged as warnings and
-    never fail the job.
+    Both ``ef_summary`` and ``fs_ef`` are staged. A CSV that is missing,
+    malformed or empty is staged as ``{}``, which Flywheel drops when it applies
+    the metadata, so that key is absent from ``analysis.info``. CSV problems are
+    logged as warnings and never fail the job.
     """
     output_dir = Path(context.output_dir)
     ef_summary = parse_ef_summary(output_dir / EF_SUMMARY_FILENAME)
